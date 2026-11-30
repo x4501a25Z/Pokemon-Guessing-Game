@@ -1,0 +1,64 @@
+.hint-card {
+  width: 100%;
+  height: 100px;
+  perspective: 1000px; // Critical for 3D depth
+  margin-bottom: 15px;
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d; // Keeps front/back in same 3D space
+  }
+
+  // Triggered by React 'isRevealed' prop
+  &.flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; // Hides the side facing away
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 2px solid #444;
+  }
+
+  .card-front {
+    background: #2a2a2a;
+    color: #888;
+    z-index: 2;
+  }
+
+  .card-back {
+    background: #f0f0f0;
+    color: #333;
+    transform: rotateY(180deg); // Pre-flip the back side
+    padding: 10px;
+    text-align: center;
+    position: relative;
+  }
+
+  // The 'X' indicator for failed guesses
+  .fail-x {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    color: rgba(255, 0, 0, 0.3); // Semi-transparent red
+    font-weight: bold;
+    pointer-events: none; // Don't block clicks
+    z-index: 10;
+  }
+
+  &.active {
+    border: 2px solid #ffcb05; // Highlight the current live hint
+    box-shadow: 0 0 10px rgba(255, 203, 5, 0.4);
+  }
+}
