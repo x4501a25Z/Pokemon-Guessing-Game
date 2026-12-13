@@ -61,7 +61,7 @@ Format it like this:
 | :--- | :--- | :--- |
 | 1 | Extreme | The generation the pokemon is from: Map the ID from the API to match the Pokédex for each generation|
 | 2 | Hard | The Stats: Transform the stats array into a "Highest Stat" label. |
-| 3 | Medium | The Talent: List all abilities from the array. |
+| 3 | Medium | The Ability: List all abilities from the array. |
 | 4 | Easy | The Typing: Map the types array (e.g., "Grass / Poison"). |
 | 5 | Giveaway | **The Silhouette**  |
 
